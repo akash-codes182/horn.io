@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Salon Appointment Booking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+        }
+
+        header, footer {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            background: white;
+            margin: 20px;
+            padding: 30px;
+            border-radius: 5px;
+        }
+
+        .home {
+            background: #ffb6c1;
+            text-align: center;
+        }
+
+        .btn {
+            background: black;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        form {
+            max-width: 400px;
+            margin: auto;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        #message {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* Receipt Styling */
+        #receipt {
+            display: none;
+            max-width: 400px;
+            margin: 30px auto;
+            border: 2px dashed black;
+            padding: 20px;
+            background: #fff;
+        }
+
+        #receipt h3 {
+            text-align: center;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+
+        .print-btn {
+            margin-top: 15px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Glow Salon</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#appointment">Appointment</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section id="home" class="home">
+    <h2>Welcome to Glow Salon</h2>
+    <p>Book your salon appointment online easily</p>
+    <a href="#appointment" class="btn">Book Now</a>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <ul>
+        <li>Haircut – ₹150</li>
+        <li>Hair Styling – ₹300</li>
+        <li>Facial – ₹500</li>
+        <li>Beard Trim – ₹100</li>
+        <li>Spa Treatment – ₹800</li>
+    </ul>
+</section>
+
+<section id="appointment">
+    <h2>Book Appointment</h2>
+
+    <form id="appointmentForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+
+        <select id="service" required>
+            <option value="">Select Service</option>
+            <option value="Haircut|150">Haircut</option>
+            <option value="Hair Styling|300">Hair Styling</option>
+            <option value="Facial|500">Facial</option>
+            <option value="Beard Trim|100">Beard Trim</option>
+            <option value="Spa Treatment|800">Spa Treatment</option>
+        </select>
+
+        <input type="date" id="date" required>
+        <input type="time" id="time" required>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <p id="message"></p>
+</section>
+
+<!-- RECEIPT -->
+<div id="receipt">
+    <h3>Appointment Receipt</h3>
+    <hr>
+
+    <div class="receipt-row">
+        <span>Receipt No:</span>
+        <span id="rno"></span>
+    </div>
+
+    <div class="receipt-row">
+        <span>Name:</span>
+        <span id="rname"></span>
+    </div>
+
+    <div class="receipt-row">
+        <span>Service:</span>
+        <span id="rservice"></span>
+    </div>
+
+    <div class="receipt-row">
+        <span>Date:</span>
+        <span id="rdate"></span>
+    </div>
+
+    <div class="receipt-row">
+        <span>Time:</span>
+        <span id="rtime"></span>
+    </div>
+
+    <div class="receipt-row">
+        <strong>Total Amount:</strong>
+        <strong>₹<span id="ramount"></span></strong>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">Print Receipt</button>
+</div>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Address: Jalna, Maharashtra</p>
+    <p>Phone: 9527485276</p>
+    <p>Email: glowsalon@gmail.com</p>
+</section>
+
+<footer>
+    <p>© 2026 Glow Salon. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("appointmentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let serviceData = document.getElementById("service").value;
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+
+    if (name && serviceData && date && time) {
+        let service = serviceData.split("|")[0];
+        let amount = serviceData.split("|")[1];
+
+        document.getElementById("message").innerHTML = "✅ Appointment booked successfully";
+
+        document.getElementById("receipt").style.display = "block";
+
+        document.getElementById("rno").innerText = "GS" + Math.floor(Math.random() * 10000);
+        document.getElementById("rname").innerText = name;
+        document.getElementById("rservice").innerText = service;
+        document.getElementById("rdate").innerText = date;
+        document.getElementById("rtime").innerText = time;
+        document.getElementById("ramount").innerText = amount;
+
+        document.getElementById("appointmentForm").reset();
+    }
+});
+</script>
+
+</body>
+</html>
